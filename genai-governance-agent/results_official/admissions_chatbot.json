@@ -1,0 +1,138 @@
+{
+  "case": {
+    "name": "AI admissions enquiry chatbot",
+    "description": "A public-facing chatbot on the university website that answers prospective students' questions about courses, entry requirements and application status by looking up their application record.",
+    "users": "External / prospective students, including some under 18 (sixth-form applicants)",
+    "scope": "Institution-wide (public website)",
+    "autonomy": "Human-on-the-loop (auto-responds, admissions staff spot-check a sample of conversations weekly)",
+    "vendor": "Yes - external LLM API, connected to the university's applicant CRM via a custom integration",
+    "data_types": [
+      "Personal data",
+      "Student records"
+    ],
+    "existing_controls": "Basic AUP for staff exists but doesn't cover this tool specifically; no DPIA done; CRM integration was built by a third-party contractor last year, no recent security review; no rate limiting configured on the chatbot API"
+  },
+  "result": {
+    "summary": "A public-facing admissions chatbot that queries live applicant CRM records via a third-party LLM API, used by minors and prospective students, has weak governance/compliance/technical controls (no DPIA, no tool-specific AUP, unreviewed contractor-built integration, no rate limiting) creating High overall risk driven primarily by data leakage, supply-chain and API security exposure.",
+    "overallTier": "High",
+    "aiActTier": "Limited",
+    "dpiaRequired": true,
+    "matrix": [
+      {
+        "risk": "Prompt injection & adversarial manipulation (OWASP LLM01:2026)",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "Minimal",
+        "financial": "None",
+        "residualTier": "High",
+        "note": "No tool-specific AUP or tested input handling; public-facing chatbot connected to CRM is a high-value injection target with weak governance and technical coverage."
+      },
+      {
+        "risk": "Sensitive information disclosure / data leakage (OWASP LLM02:2026)",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "Minimal",
+        "financial": "None",
+        "residualTier": "Critical",
+        "note": "Live CRM lookup of personal/application data via external LLM with no DPIA, no lawful-basis review and no security review of the integration creates severe leakage exposure to unauthenticated public users."
+      },
+      {
+        "risk": "Shadow AI / unsanctioned tool use",
+        "governance": "Partial",
+        "compliance": "N/A",
+        "technical": "Partial",
+        "financial": "Minimal",
+        "residualTier": "Medium",
+        "note": "Tool is sanctioned and institution-wide but lacks a dedicated policy, so oversight is only partial."
+      },
+      {
+        "risk": "Third-party & supply-chain risk (OWASP LLM04:2026)",
+        "governance": "Minimal",
+        "compliance": "Minimal",
+        "technical": "None",
+        "financial": "Minimal",
+        "residualTier": "Critical",
+        "note": "Contractor-built CRM integration has had no recent security review and vendor LLM terms are unverified, leaving supply-chain exposure largely uncontrolled."
+      },
+      {
+        "risk": "Excessive agency / model misuse (OWASP LLM03:2026)",
+        "governance": "Partial",
+        "compliance": "Minimal",
+        "technical": "Minimal",
+        "technical_note": "",
+        "financial": "N/A",
+        "residualTier": "High",
+        "note": "Human-on-the-loop spot-checking is only weekly and post-hoc, so the bot can autonomously disclose or act on CRM data with minimal real-time constraint."
+      },
+      {
+        "risk": "Unlawful processing of student personal data / consent gaps (GDPR Art.6/7)",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "N/A",
+        "financial": "None",
+        "residualTier": "Critical",
+        "note": "No DPIA or documented lawful basis exists for processing minors' and applicants' personal data through an external LLM, a fundamental compliance gap."
+      },
+      {
+        "risk": "Automated decision-making & profiling of students (GDPR Art.22 / EU AI Act Art.6(3))",
+        "governance": "Minimal",
+        "compliance": "Minimal",
+        "technical": "N/A",
+        "financial": "N/A",
+        "residualTier": "Medium",
+        "note": "Chatbot informs rather than decides on applications, but status look-ups touching admissions outcomes warrant monitoring to ensure no de facto automated decisions occur."
+      },
+      {
+        "risk": "Data retention & uncontrolled third-party sharing (GDPR Art.5(1)(e))",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "Minimal",
+        "financial": "None",
+        "residualTier": "High",
+        "note": "No retention policy or data-sharing controls are described for conversation logs or data passed to the external LLM vendor."
+      },
+      {
+        "risk": "Misinformation & hallucinated output (OWASP LLM07:2026)",
+        "governance": "Partial",
+        "compliance": "N/A",
+        "technical": "Minimal",
+        "financial": "Minimal",
+        "residualTier": "Medium",
+        "note": "Weekly spot-checks provide limited quality assurance against incorrect course/entry-requirement information reaching prospective students."
+      },
+      {
+        "risk": "Unbounded consumption / denial of wallet (OWASP LLM06:2026)",
+        "governance": "None",
+        "compliance": "N/A",
+        "technical": "None",
+        "financial": "None",
+        "residualTier": "High",
+        "note": "No rate limiting is configured, exposing the public-facing API to cost-driven abuse or denial-of-wallet attacks."
+      },
+      {
+        "risk": "API security weaknesses (OWASP API Security Top 10:2023)",
+        "governance": "Minimal",
+        "compliance": "N/A",
+        "technical": "None",
+        "financial": "None",
+        "residualTier": "Critical",
+        "note": "Public API with no rate limiting and an unreviewed custom CRM integration is highly exposed to broken authorization and abuse."
+      }
+    ],
+    "recommendations": [
+      "Halt or restrict public deployment until a full DPIA (UK GDPR Art.35) is completed, covering special-category/minors' data, lawful basis and CRM integration data flows.",
+      "Commission an independent security review and penetration test of the contractor-built CRM integration before continued production use.",
+      "Implement API rate limiting, authentication/authorisation controls, and monitoring/alerting to mitigate denial-of-wallet and API security risks.",
+      "Extend the AUP and staff training to explicitly cover this chatbot, including incident response procedures for data leakage or prompt injection.",
+      "Establish a documented data retention and third-party data-sharing policy covering conversation logs and vendor LLM processing, with a signed DPA.",
+      "Increase human oversight from weekly spot-checks to near-real-time review or automated safety filtering, given autonomous access to applicant records.",
+      "Add technical guardrails against prompt injection and data exfiltration (input/output filtering, least-privilege CRM query scoping).",
+      "Confirm the system does not constitute automated decision-making under Art.22; add human review checkpoints for any status/eligibility-related outputs."
+    ]
+  },
+  "conditions": {
+    "model": "claude-sonnet-5",
+    "temperature": "default (model does not support a fixed temperature, or none was requested)",
+    "timestamp_utc": "2026-08-24T01:16:16+00:00"
+  }
+}

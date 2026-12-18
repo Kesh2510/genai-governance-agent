@@ -1,0 +1,10 @@
+{
+  "name": "AI remote exam proctoring system",
+  "description": "A vendor system that monitors students via webcam during online exams, using AI to flag suspicious behaviour. It analyses facial expressions and eye movement to infer attention and stress levels, and flags students showing signs of anxiety or distraction for manual review by an invigilator.",
+  "users": "Students (all students sitting remote exams)",
+  "scope": "Institution-wide",
+  "autonomy": "Human-on-the-loop (AI flags students, human invigilator makes final decision)",
+  "vendor": "Yes - external proctoring vendor, full video/audio sent to vendor's cloud platform",
+  "data_types": ["Personal data", "Biometric data", "Student records"],
+  "existing_controls": "Vendor DPA signed; no DPIA done specifically for the emotion/attention-inference feature; students are told the system is in use via exam instructions"
+}

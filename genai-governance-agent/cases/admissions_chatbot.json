@@ -1,0 +1,10 @@
+{
+  "name": "AI admissions enquiry chatbot",
+  "description": "A public-facing chatbot on the university website that answers prospective students' questions about courses, entry requirements and application status by looking up their application record.",
+  "users": "External / prospective students, including some under 18 (sixth-form applicants)",
+  "scope": "Institution-wide (public website)",
+  "autonomy": "Human-on-the-loop (auto-responds, admissions staff spot-check a sample of conversations weekly)",
+  "vendor": "Yes - external LLM API, connected to the university's applicant CRM via a custom integration",
+  "data_types": ["Personal data", "Student records"],
+  "existing_controls": "Basic AUP for staff exists but doesn't cover this tool specifically; no DPIA done; CRM integration was built by a third-party contractor last year, no recent security review; no rate limiting configured on the chatbot API"
+}

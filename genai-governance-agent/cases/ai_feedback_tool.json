@@ -1,0 +1,11 @@
+{
+  "name": "AI-assisted coursework feedback generator",
+  "description": "A tool that lets lecturers paste a student's essay and receive AI-generated draft feedback comments, which the lecturer reviews and edits before sending to the student.",
+  "users": "Staff (lecturers), feedback ultimately seen by students",
+  "scope": "Pilot - single department",
+  "autonomy": "Human-in-the-loop (lecturer approves every output before it reaches a student)",
+  "vendor": "Yes - external LLM API (no fine-tuning, no data retention agreed with vendor yet)",
+  "data_types": ["Personal data", "Student records"],
+  "existing_controls": "No formal AI approval process yet; no DPIA done; no Acceptable Use Policy specific to GenAI; lecturers informally agreed not to paste full student names into prompts",
+  "_source_note": "Reconstructed from agent_notebook.ipynb's worked example (the actual ai_feedback_tool.json file was not uploaded to this conversation) - verify against the real file if it differs."
+}

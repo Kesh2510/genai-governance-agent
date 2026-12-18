@@ -1,0 +1,10 @@
+{
+  "name": "Postgraduate research literature assistant",
+  "description": "An internal tool for PhD and Master's research students that summarises academic papers and suggests related literature based on a research question, to speed up literature reviews.",
+  "users": "Students (postgraduate researchers only)",
+  "scope": "Pilot - single department (one faculty)",
+  "autonomy": "Human-in-the-loop (student reviews and verifies every suggested source before citing it)",
+  "vendor": "Yes - external LLM API, no institutional data sent beyond the student's typed research question",
+  "data_types": ["Anonymised/none"],
+  "existing_controls": "Departmental guidance tells students to verify all citations against the original source; no formal AI approval process; no monitoring of usage or cost"
+}

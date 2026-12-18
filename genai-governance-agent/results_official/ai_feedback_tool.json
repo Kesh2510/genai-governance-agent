@@ -1,0 +1,138 @@
+{
+  "case": {
+    "name": "AI-assisted coursework feedback generator",
+    "description": "A tool that lets lecturers paste a student's essay and receive AI-generated draft feedback comments, which the lecturer reviews and edits before sending to the student.",
+    "users": "Staff (lecturers), feedback ultimately seen by students",
+    "scope": "Pilot - single department",
+    "autonomy": "Human-in-the-loop (lecturer approves every output before it reaches a student)",
+    "vendor": "Yes - external LLM API (no fine-tuning, no data retention agreed with vendor yet)",
+    "data_types": [
+      "Personal data",
+      "Student records"
+    ],
+    "existing_controls": "No formal AI approval process yet; no DPIA done; no Acceptable Use Policy specific to GenAI; lecturers informally agreed not to paste full student names into prompts",
+    "_source_note": "Reconstructed from agent_notebook.ipynb's worked example (the actual ai_feedback_tool.json file was not uploaded to this conversation) - verify against the real file if it differs."
+  },
+  "result": {
+    "summary": "A single-department pilot letting lecturers paste student essays into an external LLM to draft feedback (human-reviewed before release) carries meaningful data-protection and vendor risk due to the absence of any AI approval process, DPIA, AUP, or vendor data-processing agreement, despite the human-in-the-loop safeguard reducing autonomy-related risk.",
+    "overallTier": "High",
+    "aiActTier": "Limited",
+    "dpiaRequired": true,
+    "matrix": [
+      {
+        "risk": "Prompt injection & adversarial manipulation (OWASP LLM01:2026)",
+        "governance": "None",
+        "compliance": "N/A",
+        "technical": "Minimal",
+        "financial": "None",
+        "residualTier": "Medium",
+        "note": "No formal policy or technical filtering exists, but essay text is low-incentive for adversarial injection and a human reviews all output, limiting practical impact."
+      },
+      {
+        "risk": "Sensitive information disclosure / data leakage (OWASP LLM02:2026)",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "None",
+        "financial": "None",
+        "residualTier": "Critical",
+        "note": "Full essays containing student personal data are sent to an external API with no data retention agreement, no DPIA, and only an informal (unenforced) practice of avoiding names."
+      },
+      {
+        "risk": "Shadow AI / unsanctioned tool use",
+        "governance": "None",
+        "compliance": "N/A",
+        "technical": "None",
+        "financial": "None",
+        "residualTier": "High",
+        "note": "No AI approval or procurement gate exists, meaning this pilot itself is effectively unsanctioned tool use with no institutional visibility or control."
+      },
+      {
+        "risk": "Third-party & supply-chain risk (OWASP LLM04:2026)",
+        "governance": "None",
+        "compliance": "None",
+        "technical": "None",
+        "financial": "None",
+        "residualTier": "Critical",
+        "note": "No data processing agreement, retention terms, or vendor due diligence is in place for an external LLM API processing student records."
+      },
+      {
+        "risk": "Excessive agency / model misuse (OWASP LLM03:2026)",
+        "governance": "Partial",
+        "compliance": "N/A",
+        "technical": "Partial",
+        "financial": "N/A",
+        "residualTier": "Low",
+        "note": "Human-in-the-loop review before any output reaches a student substantially limits agency-related harm even without formal technical constraints."
+      },
+      {
+        "risk": "Unlawful processing of student personal data / consent gaps (GDPR Art.6/7)",
+        "governance": "None",
+        "compliance": "None",
+        "technical": "N/A",
+        "financial": "None",
+        "residualTier": "High",
+        "note": "No lawful basis has been established or documented for transferring student records to a third-party AI vendor, and no DPIA screening has occurred."
+      },
+      {
+        "risk": "Automated decision-making & profiling of students (GDPR Art.22 / EU AI Act Art.6(3))",
+        "governance": "Partial",
+        "compliance": "Partial",
+        "technical": "N/A",
+        "financial": "N/A",
+        "residualTier": "Low",
+        "note": "Because a lecturer reviews and edits every comment before release, this does not constitute solely automated decision-making, keeping residual risk low."
+      },
+      {
+        "risk": "Data retention & uncontrolled third-party sharing (GDPR Art.5(1)(e))",
+        "governance": "None",
+        "compliance": "None",
+        "technical": "None",
+        "financial": "None",
+        "residualTier": "Critical",
+        "note": "No retention terms have been agreed with the vendor, so essay content and any embedded personal data may be stored indefinitely outside institutional control."
+      },
+      {
+        "risk": "Misinformation & hallucinated output (OWASP LLM07:2026)",
+        "governance": "Minimal",
+        "compliance": "N/A",
+        "technical": "Partial",
+        "financial": "N/A",
+        "residualTier": "Medium",
+        "note": "Lecturer review before sending mitigates factual/quality errors reaching students, but no formal guidance or QA process exists to catch subtler hallucinations."
+      },
+      {
+        "risk": "Unbounded consumption / denial of wallet (OWASP LLM06:2026)",
+        "governance": "None",
+        "compliance": "N/A",
+        "technical": "None",
+        "financial": "None",
+        "residualTier": "Medium",
+        "note": "Small single-department pilot scale limits immediate cost exposure, but no usage caps, budget controls, or monitoring are described."
+      },
+      {
+        "risk": "API security weaknesses (OWASP API Security Top 10:2023)",
+        "governance": "None",
+        "compliance": "N/A",
+        "technical": "None",
+        "financial": "N/A",
+        "residualTier": "Medium",
+        "note": "No information is given on API authentication, rate-limiting, or secure integration practices for the external vendor connection."
+      }
+    ],
+    "recommendations": [
+      "Halt or formally pause the pilot until it passes an institutional AI approval/procurement gate, per NIST AI RMF Govern function.",
+      "Complete a DPIA before any further processing of student essays via the external LLM, given personal data and student records are involved.",
+      "Negotiate and execute a Data Processing Agreement with the vendor covering data retention, deletion, location, and no-training-on-data clauses before continued use.",
+      "Establish an Acceptable Use Policy for GenAI covering what data categories may/may not be pasted into prompts, replacing the current informal name-avoidance practice with an enforceable rule.",
+      "Document the lawful basis (e.g. legitimate interest or public task with balancing test) for processing student data through the tool under GDPR Art.6.",
+      "Introduce technical safeguards such as automatic redaction/anonymisation of student identifiers before submission to the LLM API.",
+      "Set usage/budget caps and monitoring for API consumption to prevent unbounded cost exposure as the pilot scales.",
+      "Maintain mandatory human review and sign-off as a permanent control, and formalise it in written guidance rather than relying on current informal practice."
+    ]
+  },
+  "conditions": {
+    "model": "claude-sonnet-5",
+    "temperature": "default (model does not support a fixed temperature, or none was requested)",
+    "timestamp_utc": "2026-08-24T01:16:38+00:00"
+  }
+}

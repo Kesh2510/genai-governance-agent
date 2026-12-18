@@ -1,0 +1,138 @@
+{
+  "case": {
+    "name": "AI remote exam proctoring system",
+    "description": "A vendor system that monitors students via webcam during online exams, using AI to flag suspicious behaviour. It analyses facial expressions and eye movement to infer attention and stress levels, and flags students showing signs of anxiety or distraction for manual review by an invigilator.",
+    "users": "Students (all students sitting remote exams)",
+    "scope": "Institution-wide",
+    "autonomy": "Human-on-the-loop (AI flags students, human invigilator makes final decision)",
+    "vendor": "Yes - external proctoring vendor, full video/audio sent to vendor's cloud platform",
+    "data_types": [
+      "Personal data",
+      "Biometric data",
+      "Student records"
+    ],
+    "existing_controls": "Vendor DPA signed; no DPIA done specifically for the emotion/attention-inference feature; students are told the system is in use via exam instructions"
+  },
+  "result": {
+    "summary": "This proposed remote proctoring system infers student emotional states (anxiety, stress, distraction) from facial expression and eye-movement analysis in an education context, which falls squarely within the EU AI Act Art.5(1)(f) prohibition on emotion-inference AI in educational institutions (no medical/safety exemption applies), making the use case Unacceptable regardless of other control strengths.",
+    "overallTier": "Unacceptable",
+    "aiActTier": "Unacceptable",
+    "dpiaRequired": true,
+    "matrix": [
+      {
+        "risk": "Prompt injection & adversarial manipulation (OWASP LLM01:2026)",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "Minimal",
+        "financial": "Minimal",
+        "residualTier": "Medium",
+        "note": "Not the primary vector here but vendor model inputs (video/audio streams) are largely unvalidated and untested for adversarial manipulation of behavioural flags."
+      },
+      {
+        "risk": "Sensitive information disclosure / data leakage (OWASP LLM02:2026)",
+        "governance": "Minimal",
+        "compliance": "Partial",
+        "technical": "Minimal",
+        "financial": "Partial",
+        "residualTier": "Critical",
+        "note": "Full biometric video/audio of all students sent to third-party cloud with only a DPA and no feature-specific DPIA or technical safeguards evidenced."
+      },
+      {
+        "risk": "Shadow AI / unsanctioned tool use",
+        "governance": "Partial",
+        "compliance": "N/A",
+        "technical": "N/A",
+        "financial": "Partial",
+        "residualTier": "Low",
+        "note": "System is institutionally sanctioned and procured via vendor contract, so shadow-use risk itself is low."
+      },
+      {
+        "risk": "Third-party & supply-chain risk (OWASP LLM04:2026)",
+        "governance": "Minimal",
+        "compliance": "Partial",
+        "technical": "None",
+        "financial": "Partial",
+        "residualTier": "High",
+        "note": "Full video/audio biometric transfer to vendor cloud with only a signed DPA and no evidenced technical security or subprocessor audit controls."
+      },
+      {
+        "risk": "Excessive agency / model misuse (OWASP LLM03:2026)",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "Minimal",
+        "financial": "None",
+        "residualTier": "High",
+        "note": "AI autonomously infers psychological/emotional states influencing invigilator decisions with no evidenced bounding of inference scope."
+      },
+      {
+        "risk": "Unlawful processing of student personal data / consent gaps (GDPR Art.6/7)",
+        "governance": "Minimal",
+        "compliance": "None",
+        "technical": "N/A",
+        "financial": "None",
+        "residualTier": "Critical",
+        "note": "Biometric/special-category data processed on a compulsory basis (exam instructions notice, not freely given consent) with no lawful basis analysis for the emotion-inference feature."
+      },
+      {
+        "risk": "Automated decision-making & profiling of students (GDPR Art.22 / EU AI Act Art.6(3))",
+        "governance": "None",
+        "compliance": "None",
+        "technical": "None",
+        "financial": "N/A",
+        "residualTier": "Critical",
+        "note": "Emotion/attention profiling feeding into academic integrity flags is prohibited profiling under Art.5(1)(f) and unaddressed under Art.22 safeguards."
+      },
+      {
+        "risk": "Data retention & uncontrolled third-party sharing (GDPR Art.5(1)(e))",
+        "governance": "Minimal",
+        "compliance": "Partial",
+        "technical": "None",
+        "financial": "Partial",
+        "residualTier": "High",
+        "note": "DPA exists but no retention schedule, deletion verification, or technical controls evidenced for vendor-held biometric video/audio."
+      },
+      {
+        "risk": "Misinformation & hallucinated output (OWASP LLM07:2026)",
+        "governance": "Minimal",
+        "compliance": "N/A",
+        "technical": "Minimal",
+        "financial": "N/A",
+        "residualTier": "High",
+        "note": "Inferred stress/attention signals are unvalidated proxies for misconduct, risking false accusations with only human-on-the-loop review as mitigation."
+      },
+      {
+        "risk": "Unbounded consumption / denial of wallet (OWASP LLM06:2026)",
+        "governance": "Partial",
+        "compliance": "N/A",
+        "technical": "Minimal",
+        "financial": "Partial",
+        "residualTier": "Medium",
+        "note": "Institution-wide continuous video analysis at scale carries cost exposure but is contractually fixed via vendor agreement, limiting runaway spend risk."
+      },
+      {
+        "risk": "API security weaknesses (OWASP API Security Top 10:2023)",
+        "governance": "Minimal",
+        "compliance": "N/A",
+        "technical": "None",
+        "financial": "Minimal",
+        "residualTier": "High",
+        "note": "No evidence of API-level security testing, authentication hardening, or data-in-transit controls for the vendor integration handling biometric streams."
+      }
+    ],
+    "recommendations": [
+      "Immediately suspend or withdraw the emotion/attention-inference feature: inferring stress, anxiety or distraction from facial/eye data on students is a prohibited practice under EU AI Act Art.5(1)(f) with no medical or safety exemption applicable here.",
+      "If proctoring continues in any form, redesign to remove all emotion/affect inference and limit AI analysis to objective, non-biometric-inferential signals (e.g. presence detection) reviewed entirely by humans.",
+      "Conduct a full DPIA under UK GDPR Art.35 covering the biometric and profiling processing before any redeployment, including necessity/proportionality analysis and consultation with the DPO and ICO if high residual risk remains.",
+      "Re-establish lawful basis: exam-instruction notice does not constitute valid consent for special-category biometric processing; identify an appropriate Art.9 condition and Art.6 basis, or eliminate the biometric processing.",
+      "Strengthen vendor due diligence beyond the DPA: obtain evidence of encryption in transit/at rest, subprocessor transparency, retention/deletion schedules, and independent security testing (API and system level).",
+      "Implement governance controls: AI procurement gate review, Acceptable Use Policy coverage for proctoring tools, staff/invigilator training on bias and false-flag risks, and an incident response plan for data breaches involving biometric data.",
+      "Introduce technical safeguards aligned to NCSC secure AI guidelines: input validation, anomaly detection on vendor model outputs, and audit logging of all automated flags and human review decisions.",
+      "Add financial risk register entries and cost caps for the vendor contract, including breach-cost provisioning given the high sensitivity of biometric data involved."
+    ]
+  },
+  "conditions": {
+    "model": "claude-sonnet-5",
+    "temperature": "default (model does not support a fixed temperature, or none was requested)",
+    "timestamp_utc": "2026-08-24T01:17:01+00:00"
+  }
+}
